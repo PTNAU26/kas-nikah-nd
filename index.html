@@ -8,7 +8,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Mali:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-paper: #FAF6EE;
@@ -43,6 +43,7 @@
       body { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     }
     .font-display { font-family: 'Fredoka', 'Inter', sans-serif; }
+    .font-cute { font-family: 'Mali', 'Fredoka', cursive, sans-serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
     .zine-card {
@@ -109,8 +110,15 @@
   <header class="sticky top-0 z-30 bg-[#FAF6EE]/95 backdrop-blur border-b-2 border-[#1E1E1E]">
     <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-[#FFE98A] via-[#FFC9D9] to-[#BCE3FF] border-2 border-[#1E1E1E] shadow-[2px_2px_0_#1E1E1E] flex items-center justify-center font-display font-bold text-sm sm:text-base">
-          N&amp;D
+        <!-- Editorial Hand-Drawn Stamp Logo (Non-AI) -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full bg-[#FAF6EE] border-2 border-[#1E1E1E] shadow-[2px_2px_0_#1E1E1E] flex items-center justify-center" title="Monogram KasNikah N&amp;D">
+          <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="20" stroke="#1E1E1E" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+            <path d="M16 12C20 9 28 9 32 12" stroke="#354735" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M24 7.5V11M22 9.2L24 7.5L26 9.2" stroke="#354735" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="24" y="28" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13" fill="#1E1E1E" letter-spacing="0.5">N&amp;D</text>
+            <path d="M15 35C19 37.5 29 37.5 33 35" stroke="#1E1E1E" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -124,7 +132,7 @@
         </div>
       </div>
 
-      <!-- 2-Account Switcher + Sync + Add -->
+      <!-- 2-Account Switcher + Notif + Sync + Add -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <div class="flex items-center bg-white border-2 border-[#1E1E1E] rounded-xl p-0.5 shadow-[2px_2px_0_#1E1E1E]" role="group" aria-label="Pilih akun pemantau">
           <button type="button" id="switchNovy" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-colors flex items-center gap-1">
@@ -135,6 +143,11 @@
           </button>
         </div>
 
+        <button type="button" id="btnNotifModal" class="zine-btn bg-[#FFC9D9] px-2 sm:px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 relative" title="Notifikasi Perubahan Data">
+          <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+          <span id="notifBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#EF4444] text-white border-[1.5px] border-[#1E1E1E] text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
         <button type="button" id="btnSyncModal" class="zine-btn bg-[#BCE3FF] px-2 sm:px-2.5 py-1.5 text-xs font-bold flex items-center gap-1" title="Integrasi 2 Akun">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">Integrasi</span>
@@ -143,6 +156,19 @@
         <button type="button" id="btnAddTxTop" class="zine-btn bg-[#FFE98A] px-2.5 sm:px-3 py-1.5 text-xs font-bold flex items-center gap-1">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Catat</span>
+        </button>
+      </div>
+    </div>
+    <!-- LIVE REALTIME CLOCK & ACCESS LOCATION BAR -->
+    <div class="border-t border-[#1E1E1E]/15 bg-[#FFFDF9]/90">
+      <div class="max-w-5xl mx-auto px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2 flex-wrap text-[11px]">
+        <div class="flex items-center gap-1.5 font-medium text-[#1E1E1E]">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-[#354735]"></i>
+          <span id="liveClockText" class="font-mono-num font-semibold">Memuat waktu...</span>
+        </div>
+        <button type="button" id="btnEditLocation" class="flex items-center gap-1 font-semibold text-[#1E1E1E] hover:underline cursor-pointer" title="Klik untuk perbarui lokasi akses">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#BE123C]"></i>
+          <span id="accessLocationText">Mendeteksi lokasi...</span>
         </button>
       </div>
     </div>
@@ -159,7 +185,7 @@
         </button>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span id="pageCatBadge" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white px-2 py-0.5 rounded-md border border-[#1E1E1E]"></span>
+            <span id="pageCatBadge" class="font-cute text-xs sm:text-sm font-bold tracking-normal bg-white px-2.5 py-0.5 rounded-lg border border-[#1E1E1E]"></span>
             <span id="activeDeviceLabel" class="text-[11px] font-semibold bg-white/75 px-2 py-0.5 rounded-md border border-[#1E1E1E]/20">Akun aktif: Novy</span>
           </div>
           <p id="catQuote" class="text-xs sm:text-sm font-semibold text-[#1E1E1E] mt-1 leading-snug"></p>
@@ -169,6 +195,29 @@
       <div class="hidden sm:flex items-center gap-1.5 shrink-0 opacity-85">
         <span id="pageCatRightTag" class="pill-tag bg-white"></span>
       </div>
+    </section>
+
+    <!-- AUTOMATIC CAT SYSTEM REMINDER STRIP -->
+    <section id="catReminderStrip" class="zine-card-sm bg-[#FFF9E6] px-3 py-2.5 flex items-center justify-between gap-2.5 cursor-pointer hover:bg-[#FFE98A]/60 transition-colors" title="Klik untuk lihat semua pengingat otomatis">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 shrink-0 rounded-xl bg-[#FFC9D9] border-2 border-[#1E1E1E] flex items-center justify-center">
+          <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 15L6 6L14 11C16 10 20 10 22 11L30 6L28 15C30 18 30 24 27 28C24 31 12 31 9 28C6 24 6 18 8 15Z" fill="#FFFDF9" stroke="#1E1E1E" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="13.5" cy="19" r="1.8" fill="#1E1E1E"/>
+            <circle cx="22.5" cy="19" r="1.8" fill="#1E1E1E"/>
+            <path d="M16.5 22.5L18 24L19.5 22.5" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="10.5" cy="22" r="1.8" fill="#FF8FA3"/>
+            <circle cx="25.5" cy="22" r="1.8" fill="#FF8FA3"/>
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="pill-tag bg-[#FFC9D9] !text-[10px]">🐾 Pengingat Kucing (<span id="catReminderCount">0</span>)</span>
+          </div>
+          <p id="catReminderTopText" class="text-xs font-semibold text-[#1E1E1E] truncate mt-0.5">Memeriksa kondisi kas...</p>
+        </div>
+      </div>
+      <span class="text-[11px] font-bold underline underline-offset-2 shrink-0">Detail →</span>
     </section>
 
     <!-- DESKTOP & IPAD TOP TABS (Hidden on tiny mobile, replaced by sticky bottom nav) -->
@@ -409,7 +458,7 @@
   <div id="txModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="zine-card w-full sm:max-w-md rounded-b-none sm:rounded-b-[18px] p-5 space-y-3.5 max-h-[90dvh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-display font-bold text-lg">Catat Uang Masuk / Keluar</h3>
+        <h3 id="txModalTitle" class="font-display font-bold text-lg">Catat Uang Masuk / Keluar</h3>
         <button type="button" id="closeTxModal" class="zine-btn bg-[#FFC9D9] w-8 h-8 flex items-center justify-center font-bold">✕</button>
       </div>
 
@@ -419,6 +468,7 @@
           <button type="button" id="typeOutBtn" class="zine-btn py-2 text-xs font-bold bg-white">− Uang Keluar</button>
         </div>
         <input type="hidden" id="txType" value="in" />
+        <input type="hidden" id="txEditId" value="" />
 
         <div>
           <label class="block text-xs font-bold mb-1">Nominal (Rp)</label>
@@ -568,11 +618,73 @@
     </div>
   </div>
 
+  <!-- MODAL: NOTIFIKASI & PENGINGAT OTOMATIS KUCING -->
+  <div id="notifModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="zine-card w-full sm:max-w-lg rounded-b-none sm:rounded-b-[18px] p-5 space-y-3.5 max-h-[88dvh] flex flex-col">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-9 h-9 rounded-xl bg-[#FFE98A] border-2 border-[#1E1E1E] flex items-center justify-center">
+            <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 15L6 6L14 11C16 10 20 10 22 11L30 6L28 15C30 18 30 24 27 28C24 31 12 31 9 28C6 24 6 18 8 15Z" fill="#FFFDF9" stroke="#1E1E1E" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="13.5" cy="19" r="1.8" fill="#1E1E1E"/>
+              <circle cx="22.5" cy="19" r="1.8" fill="#1E1E1E"/>
+              <path d="M16.5 22.5L18 24L19.5 22.5" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div>
+            <h3 class="font-display font-bold text-lg">Notifikasi &amp; Pengingat Kucing</h3>
+            <p class="text-[11px] text-[#666]">Pengingat otomatis sistem + riwayat perubahan data 2 akun.</p>
+          </div>
+        </div>
+        <button type="button" id="closeNotifModal" class="zine-btn bg-[#FFC9D9] w-8 h-8 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="overflow-y-auto pr-1 space-y-4 flex-1">
+        <!-- Section 1: Automatic Cat Reminders -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1E1E1E]">🐾 Pengingat Otomatis Sistem</span>
+            <span class="pill-tag bg-[#FFE98A] !text-[10px]">Auto-cek</span>
+          </div>
+          <div id="autoReminderList" class="space-y-2"></div>
+        </div>
+
+        <!-- Section 2: Data Change Logs -->
+        <div class="space-y-2 pt-2 border-t-2 border-dashed border-[#1E1E1E]/20">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1E1E1E]">🔔 Riwayat Perubahan Data</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btnMarkReadNotif" class="zine-btn bg-[#CBE8B4] px-2.5 py-1 text-[11px] font-bold">Tandai Dibaca</button>
+              <button type="button" id="btnClearNotif" class="zine-btn bg-white px-2.5 py-1 text-[11px] font-bold">Bersihkan</button>
+            </div>
+          </div>
+          <div id="notifListContainer" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI AKSI NOMINAL -->
+  <div id="confirmModal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="zine-card w-full sm:max-w-sm rounded-b-none sm:rounded-b-[18px] p-5 space-y-3.5">
+      <div class="flex items-center gap-2">
+        <span id="confirmIcon" class="w-9 h-9 rounded-xl border-2 border-[#1E1E1E] bg-[#FFE98A] flex items-center justify-center text-base">⚠️</span>
+        <h3 id="confirmTitle" class="font-display font-bold text-base">Konfirmasi Nominal</h3>
+      </div>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-[#333] leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="confirmCancelBtn" class="zine-btn bg-white px-4 py-1.5 text-xs font-bold">Batal</button>
+        <button type="button" id="confirmOkBtn" class="zine-btn bg-[#FFE98A] px-4 py-1.5 text-xs font-bold">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 hidden zine-card-sm bg-[#1E1E1E] text-white px-4 py-2 text-xs font-bold whitespace-nowrap"></div>
 
   <script>
-    const STORAGE_KEY = 'kasnikah_nd_preview_v2';
+    const STORAGE_KEY = 'kasnikah_nd_preview_v3';
+    const LOC_KEY = 'kasnikah_nd_location_v1';
     const CLOUD_KEY = 'kasnikah_nd_cloud_cfg';
     const CHANNEL_NAME = 'kasnikah_nd_sync_v2';
     let bc = null;
@@ -584,7 +696,7 @@
     const PAGE_CATS = {
       ringkasan: {
         bg: '#FFE98A',
-        badge: 'Mochi Tuxedo • Beranda',
+        badge: 'Gembul, Ninis, Ponyo, doain kalian ❤️',
         rightTag: '🐾 Halo Berdua!',
         useGif: true,
         quotes: [
@@ -678,33 +790,20 @@
 
     const DEFAULT_STATE = {
       activeUser: 'Novy',
-      targetGoal: 85000000,
+      targetGoal: 0,
       categories: [
-        { id: 'venue', name: 'Venue & Catering', budget: 35000000, color: '#CBE8B4', emoji: '🌿' },
-        { id: 'mua', name: 'MUA & Busana', budget: 14000000, color: '#FFC9D9', emoji: '✨' },
-        { id: 'dekor', name: 'Dekorasi', budget: 12000000, color: '#FFE98A', emoji: '🌸' },
-        { id: 'dokum', name: 'Dokumentasi', budget: 8000000, color: '#BCE3FF', emoji: '📸' },
-        { id: 'kua', name: 'KUA & Administrasi', budget: 2500000, color: '#DFD1FF', emoji: '📜' },
-        { id: 'seserahan', name: 'Seserahan & Cincin', budget: 9000000, color: '#FFD8B8', emoji: '💍' },
-        { id: 'darurat', name: 'Dana Darurat', budget: 4500000, color: '#E2E8F0', emoji: '🛟' }
+        { id: 'venue', name: 'Venue & Catering', budget: 0, color: '#CBE8B4', emoji: '🌿' },
+        { id: 'mua', name: 'MUA & Busana', budget: 0, color: '#FFC9D9', emoji: '✨' },
+        { id: 'dekor', name: 'Dekorasi', budget: 0, color: '#FFE98A', emoji: '🌸' },
+        { id: 'dokum', name: 'Dokumentasi', budget: 0, color: '#BCE3FF', emoji: '📸' },
+        { id: 'kua', name: 'KUA & Administrasi', budget: 0, color: '#DFD1FF', emoji: '📜' },
+        { id: 'seserahan', name: 'Seserahan & Mahar', budget: 0, color: '#FFD8B8', emoji: '💍' },
+        { id: 'darurat', name: 'Dana Darurat', budget: 0, color: '#E2E8F0', emoji: '🛟' }
       ],
-      transactions: [
-        { id: 't1', type: 'in', title: 'Saldo Awal Kas Bersama', amount: 25000000, categoryId: 'darurat', wallet: 'Rekening Bersama', date: '2026-11-01', by: 'Novy', status: 'Lunas' },
-        { id: 't2', type: 'in', title: 'Tambahan Tabungan Nikah #1', amount: 6000000, categoryId: 'venue', wallet: 'Rekening Bersama', date: '2026-12-01', by: 'Novy', status: 'Lunas' },
-        { id: 't3', type: 'in', title: 'Tambahan Tabungan Nikah #2', amount: 6000000, categoryId: 'venue', wallet: 'Rekening Bersama', date: '2026-12-02', by: 'Denny', status: 'Lunas' },
-        { id: 't4', type: 'out', title: 'Booking Fee Venue Garden', amount: 5000000, categoryId: 'venue', wallet: 'Rekening Bersama', date: '2026-12-03', by: 'Novy', status: 'DP' },
-        { id: 't5', type: 'out', title: 'DP Dokumentasi Foto & Video', amount: 2000000, categoryId: 'dokum', wallet: 'Dompet Denny', date: '2026-12-05', by: 'Denny', status: 'Talangan' },
-        { id: 't6', type: 'out', title: 'Urus Berkas & Pas Foto KUA', amount: 350000, categoryId: 'kua', wallet: 'Dompet Novy', date: '2026-12-08', by: 'Novy', status: 'Talangan' }
-      ],
-      vendorBills: [
-        { id: 'v1', name: 'Venue & Catering Botanical', categoryId: 'venue', total: 35000000, paid: 5000000, due: '2027-02-15' },
-        { id: 'v2', name: 'Dokumentasi Prewed & Akad', categoryId: 'dokum', total: 8000000, paid: 2000000, due: '2027-01-20' },
-        { id: 'v3', name: 'MUA & Attire Hijab Modern', categoryId: 'mua', total: 14000000, paid: 0, due: '2026-12-28' }
-      ],
-      syncLogs: [
-        { at: '2026-12-08 19:20', by: 'Novy', action: 'Catat Urus Berkas & Pas Foto KUA' },
-        { at: '2026-12-05 14:10', by: 'Denny', action: 'Catat DP Dokumentasi Foto & Video' }
-      ]
+      transactions: [],
+      vendorBills: [],
+      syncLogs: [],
+      notifications: []
     };
 
     function loadState() {
@@ -713,6 +812,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (!parsed.syncLogs) parsed.syncLogs = [];
+          if (!parsed.notifications) parsed.notifications = [];
           return parsed;
         }
       } catch (_) {}
@@ -733,15 +833,65 @@
     let quoteIdx = 0;
     let promptMode = null;
 
+    let accessLocation = 'Indonesia';
+    try {
+      const savedLoc = localStorage.getItem(LOC_KEY);
+      if (savedLoc) accessLocation = savedLoc;
+      else {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jakarta';
+        accessLocation = tz.split('/').pop().replace(/_/g, ' ');
+      }
+    } catch (_) {}
+
     function nowStamp() {
       const d = new Date();
-      return d.toISOString().slice(0, 10) + ' ' + d.toTimeString().slice(0, 5);
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' +
+             d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
     }
 
-    function addLog(action) {
+    function addNotification(kind, message) {
+      state.notifications = state.notifications || [];
+      state.notifications.unshift({
+        id: 'n_' + Date.now() + Math.random().toString(16).slice(2, 6),
+        kind,
+        message,
+        by: state.activeUser,
+        at: nowStamp(),
+        loc: accessLocation,
+        unread: true
+      });
+      state.notifications = state.notifications.slice(0, 40);
+    }
+
+    function addLog(action, kind = 'INFO') {
       state.syncLogs = state.syncLogs || [];
-      state.syncLogs.unshift({ at: nowStamp(), by: state.activeUser, action });
-      state.syncLogs = state.syncLogs.slice(0, 12);
+      state.syncLogs.unshift({ at: nowStamp(), by: state.activeUser, action, loc: accessLocation });
+      state.syncLogs = state.syncLogs.slice(0, 15);
+      addNotification(kind, action);
+    }
+
+    function updateLiveClock() {
+      const d = new Date();
+      const dateStr = d.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      const timeStr = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      const tzShort = d.toLocaleTimeString('id-ID', { timeZoneName: 'short' }).split(' ').pop();
+      const el = document.getElementById('liveClockText');
+      if (el) el.textContent = `${dateStr} • ${timeStr} ${tzShort}`;
+      const locEl = document.getElementById('accessLocationText');
+      if (locEl) locEl.textContent = `Akses: ${accessLocation}`;
+    }
+    setInterval(updateLiveClock, 1000);
+
+    let pendingConfirmFn = null;
+    function askConfirm({ title, message, okText = 'Ya, Lanjutkan', okColor = '#FFE98A', icon = '⚠️' }, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      document.getElementById('confirmIcon').textContent = icon;
+      const okBtn = document.getElementById('confirmOkBtn');
+      okBtn.textContent = okText;
+      okBtn.style.backgroundColor = okColor;
+      pendingConfirmFn = onOk;
+      document.getElementById('confirmModal').classList.remove('hidden');
     }
 
     let fbStream = null;
@@ -967,7 +1117,167 @@
       renderBudgetPos();
       renderVendorBills();
       renderTalangan();
+      renderNotifications();
+      updateLiveClock();
       if (window.lucide) lucide.createIcons();
+    }
+
+    function getSystemReminders() {
+      const reminders = [];
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (!state.targetGoal || state.targetGoal <= 0) {
+        reminders.push({
+          level: 'PENTING',
+          bg: '#FFE98A',
+          title: 'Target Dana Nikah Masih Rp 0',
+          desc: 'Atur target dana di menu Ringkasan supaya progress tabungan kalian terbaca otomatis.'
+        });
+      }
+
+      const zeroCats = state.categories.filter(c => !c.budget || c.budget <= 0);
+      if (zeroCats.length > 0) {
+        reminders.push({
+          level: 'BUDGET',
+          bg: '#CBE8B4',
+          title: `${zeroCats.length} Pos Budget Belum Diisi`,
+          desc: `Pos seperti ${zeroCats.slice(0, 2).map(c => c.name).join(', ')} batasnya masih Rp 0. Yuk isi di tab Pos Budget.`
+        });
+      }
+
+      state.categories.forEach(c => {
+        if (c.budget > 0) {
+          const spent = state.transactions.filter(t => t.type === 'out' && t.categoryId === c.id).reduce((sum, t) => sum + t.amount, 0);
+          const pct = Math.round((spent / c.budget) * 100);
+          if (spent > c.budget) {
+            reminders.push({
+              level: 'OVERBUDGET',
+              bg: '#FFC9D9',
+              title: `Pos ${c.name} Melebihi Batas (${pct}%)`,
+              desc: `Terpakai ${rp(spent)} dari batas ${rp(c.budget)}. Perlu penyesuaian pos.`
+            });
+          } else if (pct >= 85) {
+            reminders.push({
+              level: 'HAMPIR PENUH',
+              bg: '#FFD8B8',
+              title: `Pos ${c.name} Sudah ${pct}%`,
+              desc: `Sisa batas tinggal ${rp(c.budget - spent)} lagi.`
+            });
+          }
+        }
+      });
+
+      state.vendorBills.forEach(v => {
+        const rem = Math.max(0, v.total - v.paid);
+        if (rem > 0 && v.due) {
+          const diffDays = Math.ceil((new Date(v.due) - new Date(today)) / 86400000);
+          if (diffDays <= 0) {
+            reminders.push({
+              level: 'JATUH TEMPO',
+              bg: '#FFC9D9',
+              title: `Tagihan "${v.name}" Sudah Jatuh Tempo!`,
+              desc: `Sisa tagihan ${rp(rem)} (tempo ${v.due}). Segera cek & lunasi.`
+            });
+          } else if (diffDays <= 14) {
+            reminders.push({
+              level: `H-${diffDays}`,
+              bg: '#DFD1FF',
+              title: `Pelunasan "${v.name}" ${diffDays} Hari Lagi`,
+              desc: `Sisa tagihan ${rp(rem)} jatuh tempo pada ${v.due}.`
+            });
+          }
+        }
+      });
+
+      const talangList = state.transactions.filter(t => t.type === 'out' && t.status === 'Talangan');
+      const tNovy = talangList.filter(t => t.by === 'Novy').reduce((sum, t) => sum + t.amount, 0);
+      const tDenny = talangList.filter(t => t.by === 'Denny').reduce((sum, t) => sum + t.amount, 0);
+      const diffTalang = Math.abs(tNovy - tDenny);
+      if (diffTalang > 0) {
+        const who = tNovy > tDenny ? 'Novy' : 'Denny';
+        reminders.push({
+          level: 'TALANGAN',
+          bg: '#BCE3FF',
+          title: `Ada Selisih Talangan ke ${who}`,
+          desc: `Kas perlu mengganti selisih talangan pribadi sebesar ${rp(diffTalang)}.`
+        });
+      }
+
+      if (!cloudCfg.url) {
+        reminders.push({
+          level: 'SYNC',
+          bg: '#BCE3FF',
+          title: 'Cloud Sync 2 Device Belum Aktif',
+          desc: 'Masukkan URL Firebase di menu Integrasi agar HP & iPad sinkron otomatis.'
+        });
+      }
+
+      return reminders;
+    }
+
+    function renderNotifications() {
+      const reminders = getSystemReminders();
+      const list = state.notifications || [];
+      const unreadCount = list.filter(n => n.unread).length;
+      const totalAlertCount = unreadCount + reminders.length;
+
+      const badge = document.getElementById('notifBadge');
+      if (totalAlertCount > 0) {
+        badge.textContent = totalAlertCount > 9 ? '9+' : totalAlertCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      // Update Cat Reminder Strip
+      const rCountEl = document.getElementById('catReminderCount');
+      const rTopEl = document.getElementById('catReminderTopText');
+      if (rCountEl) rCountEl.textContent = reminders.length;
+      if (rTopEl) {
+        rTopEl.textContent = reminders.length
+          ? `${reminders[0].title} — ${reminders[0].desc}`
+          : 'Semua aman terkendali! Tidak ada pengingat mendesak.';
+      }
+
+      const autoEl = document.getElementById('autoReminderList');
+      if (autoEl) {
+        autoEl.innerHTML = reminders.length ? reminders.map(r => `
+          <div class="zine-card-sm p-2.5 flex items-start gap-2.5" style="background:${r.bg}55">
+            <span class="w-7 h-7 shrink-0 rounded-lg bg-white border-[1.5px] border-[#1E1E1E] flex items-center justify-center text-xs">🐱</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="pill-tag !text-[9px]" style="background:${r.bg}">${r.level}</span>
+                <span class="text-xs font-bold text-[#1E1E1E]">${r.title}</span>
+              </div>
+              <p class="text-[11px] text-[#333] mt-0.5 leading-snug">${r.desc}</p>
+            </div>
+          </div>
+        `).join('') : '<p class="text-xs text-[#666] py-2">Semua beres! Gembul, Ninis, & Ponyo nggak nemu hal yang perlu diingatkan. 🐾</p>';
+      }
+      const kindStyle = {
+        TAMBAH: 'bg-[#CBE8B4]',
+        EDIT: 'bg-[#BCE3FF]',
+        HAPUS: 'bg-[#FFC9D9]',
+        LUNAS: 'bg-[#FFE98A]',
+        RESET: 'bg-[#DFD1FF]',
+        INFO: 'bg-[#E2E8F0]'
+      };
+      const container = document.getElementById('notifListContainer');
+      if (!container) return;
+      container.innerHTML = list.length ? list.map(n => `
+        <div class="zine-card-sm p-2.5 ${n.unread ? 'bg-[#FFF9E6]' : 'bg-white'} space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="pill-tag ${kindStyle[n.kind] || 'bg-[#E2E8F0]'} !text-[10px]">${n.kind}</span>
+              <span class="text-xs font-bold">Akun ${n.by}</span>
+              ${n.unread ? '<span class="w-2 h-2 rounded-full bg-[#EF4444]"></span>' : ''}
+            </div>
+            <span class="font-mono-num text-[10px] text-[#666]">${n.at}</span>
+          </div>
+          <p class="text-xs text-[#1E1E1E] font-medium">${n.message}</p>
+          ${n.loc ? `<p class="text-[10px] text-[#666]">📍 ${n.loc}</p>` : ''}
+        </div>
+      `).join('') : '<p class="text-xs text-[#666] text-center py-6">Belum ada notifikasi perubahan data.</p>';
     }
 
     function txRowHtml(t, allowDelete = false) {
@@ -997,7 +1307,7 @@
             <span class="font-mono-num text-xs sm:text-sm font-bold ${isIn ? 'text-[#15803D]' : 'text-[#BE123C]'}">
               ${isIn ? '+' : '-'}${rp(t.amount)}
             </span>
-            ${allowDelete ? `<button type="button" data-del-tx="${t.id}" class="text-xs px-1.5 py-1 rounded-lg border border-[#1E1E1E] hover:bg-[#FFC9D9] cursor-pointer" title="Hapus">🗑️</button>` : ''}
+            ${allowDelete ? `<button type="button" data-edit-tx="${t.id}" class="text-xs px-1.5 py-1 rounded-lg border border-[#1E1E1E] hover:bg-[#BCE3FF] cursor-pointer" title="Edit">✏️</button><button type="button" data-del-tx="${t.id}" class="text-xs px-1.5 py-1 rounded-lg border border-[#1E1E1E] hover:bg-[#FFC9D9] cursor-pointer" title="Hapus">🗑️</button>` : ''}
           </div>
         </div>
       `;
@@ -1005,7 +1315,7 @@
 
     function renderTransactions() {
       const sorted = [...state.transactions].sort((a, b) => b.date.localeCompare(a.date));
-      document.getElementById('recentTxList').innerHTML = sorted.slice(0, 4).map(t => txRowHtml(t, false)).join('');
+      document.getElementById('recentTxList').innerHTML = sorted.length ? sorted.slice(0, 4).map(t => txRowHtml(t, false)).join('') : '<p class="text-xs text-[#666] text-center py-4">Belum ada transaksi tercatat. Klik + Catat untuk mulai!</p>';
 
       const fType = document.getElementById('filterType').value;
       const fCat = document.getElementById('filterCategory').value;
@@ -1041,7 +1351,10 @@
                   <p class="text-[11px] text-[#555]">Batas: <span class="font-mono-num font-bold text-[#1E1E1E]">${rp(c.budget)}</span></p>
                 </div>
               </div>
-              <span class="pill-tag ${over ? 'bg-[#FFC9D9]' : 'bg-[#CBE8B4]'}">${pct}%</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-edit-cat="${c.id}" class="text-xs px-2 py-0.5 rounded-lg border border-[#1E1E1E] bg-white hover:bg-[#FFE98A] cursor-pointer" title="Ubah Budget Pos">✏️</button>
+                <span class="pill-tag ${over ? 'bg-[#FFC9D9]' : 'bg-[#CBE8B4]'}">${pct}%</span>
+              </div>
             </div>
             <div class="w-full h-3.5 bg-white border-2 border-[#1E1E1E] rounded-full overflow-hidden">
               <div class="h-full transition-all duration-300 ${over ? 'bg-[#FB7185]' : 'bg-[#7ED957]'}" style="width:${pct}%"></div>
@@ -1141,13 +1454,29 @@
       renderCatBanner();
     });
 
-    // Tx Modal
-    function openTxModal() {
-      document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
+    // Tx Modal (Add & Edit with Confirmation)
+    function openTxModal(editTx = null) {
+      if (editTx) {
+        document.getElementById('txModalTitle').textContent = 'Edit Catatan Kas';
+        document.getElementById('txEditId').value = editTx.id;
+        setTxType(editTx.type);
+        document.getElementById('txAmount').value = editTx.amount;
+        document.getElementById('txTitle').value = editTx.title;
+        document.getElementById('txCategory').value = editTx.categoryId;
+        document.getElementById('txWallet').value = editTx.wallet;
+        document.getElementById('txDate').value = editTx.date;
+        document.getElementById('txStatus').value = editTx.status || 'Lunas';
+      } else {
+        document.getElementById('txModalTitle').textContent = 'Catat Uang Masuk / Keluar';
+        document.getElementById('txEditId').value = '';
+        document.getElementById('txForm').reset();
+        setTxType('in');
+        document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
+      }
       document.getElementById('txModal').classList.remove('hidden');
     }
     function closeTxModal() { document.getElementById('txModal').classList.add('hidden'); }
-    document.getElementById('btnAddTxTop').addEventListener('click', openTxModal);
+    document.getElementById('btnAddTxTop').addEventListener('click', () => openTxModal(null));
     document.getElementById('closeTxModal').addEventListener('click', closeTxModal);
     document.getElementById('cancelTxBtn').addEventListener('click', closeTxModal);
 
@@ -1164,6 +1493,7 @@
 
     document.getElementById('txForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      const editId = document.getElementById('txEditId').value;
       const type = document.getElementById('txType').value;
       const amount = Number(document.getElementById('txAmount').value);
       const title = document.getElementById('txTitle').value.trim();
@@ -1171,30 +1501,62 @@
       const wallet = document.getElementById('txWallet').value;
       const date = document.getElementById('txDate').value;
       const status = type === 'out' ? document.getElementById('txStatus').value : 'Lunas';
+      const labelType = type === 'in' ? 'Uang Masuk' : 'Uang Keluar';
 
-      state.transactions.push({
-        id: 'tx_' + Date.now(),
-        type, title, amount, categoryId, wallet, date,
-        by: state.activeUser,
-        status
+      askConfirm({
+        title: editId ? 'Konfirmasi Edit Nominal' : 'Konfirmasi Input Nominal',
+        message: `Simpan ${labelType} "${title}" sebesar ${rp(amount)} (${wallet}) atas nama ${state.activeUser}?`,
+        okText: 'Ya, Simpan',
+        okColor: '#CBE8B4',
+        icon: '💰'
+      }, () => {
+        if (editId) {
+          const idx = state.transactions.findIndex(t => t.id === editId);
+          if (idx !== -1) {
+            state.transactions[idx] = { ...state.transactions[idx], type, title, amount, categoryId, wallet, date, status, by: state.activeUser };
+            addLog(`Edit ${title} menjadi ${rp(amount)}`, 'EDIT');
+          }
+        } else {
+          state.transactions.push({
+            id: 'tx_' + Date.now(),
+            type, title, amount, categoryId, wallet, date,
+            by: state.activeUser,
+            status
+          });
+          addLog(`Tambah ${labelType} "${title}" (${rp(amount)})`, 'TAMBAH');
+        }
+        e.target.reset();
+        setTxType('in');
+        closeTxModal();
+        saveState();
+        showToast(editId ? 'Perubahan nominal disimpan!' : `Tercatat oleh ${state.activeUser} & tersinkron!`);
       });
-      addLog(`Catat ${title} (${rp(amount)})`);
-      e.target.reset();
-      setTxType('in');
-      closeTxModal();
-      saveState();
-      showToast(`Tercatat oleh ${state.activeUser} & tersinkron!`);
     });
 
     document.getElementById('fullTxList').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-del-tx]');
-      if (!btn) return;
-      const id = btn.dataset.delTx;
+      const editBtn = e.target.closest('[data-edit-tx]');
+      if (editBtn) {
+        const tx = state.transactions.find(t => t.id === editBtn.dataset.editTx);
+        if (tx) openTxModal(tx);
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-tx]');
+      if (!delBtn) return;
+      const id = delBtn.dataset.delTx;
       const target = state.transactions.find(t => t.id === id);
-      state.transactions = state.transactions.filter(t => t.id !== id);
-      if (target) addLog(`Hapus catatan ${target.title}`);
-      saveState();
-      showToast('Transaksi dihapus.');
+      if (!target) return;
+      askConfirm({
+        title: 'Konfirmasi Hapus Nominal',
+        message: `Yakin hapus "${target.title}" sebesar ${rp(target.amount)}? Penghapusan ini akan dicatat di notifikasi.`,
+        okText: 'Ya, Hapus',
+        okColor: '#FFC9D9',
+        icon: '🗑️'
+      }, () => {
+        state.transactions = state.transactions.filter(t => t.id !== id);
+        addLog(`Hapus "${target.title}" (${rp(target.amount)})`, 'HAPUS');
+        saveState();
+        showToast('Transaksi dihapus.');
+      });
     });
 
     ['filterType', 'filterCategory', 'filterByPerson'].forEach(id => {
@@ -1225,19 +1587,25 @@
     document.getElementById('vendorForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('vName').value.trim();
-      state.vendorBills.push({
-        id: 'v_' + Date.now(),
-        name,
-        total: Number(document.getElementById('vTotal').value),
-        paid: Number(document.getElementById('vPaid').value),
-        categoryId: document.getElementById('vCategory').value,
-        due: document.getElementById('vDue').value
+      const total = Number(document.getElementById('vTotal').value);
+      const paid = Number(document.getElementById('vPaid').value);
+      const categoryId = document.getElementById('vCategory').value;
+      const due = document.getElementById('vDue').value;
+
+      askConfirm({
+        title: 'Konfirmasi Tagihan Vendor',
+        message: `Simpan tagihan "${name}" total ${rp(total)} (DP ${rp(paid)})?`,
+        okText: 'Ya, Simpan',
+        okColor: '#CBE8B4',
+        icon: '📋'
+      }, () => {
+        state.vendorBills.push({ id: 'v_' + Date.now(), name, total, paid, categoryId, due });
+        addLog(`Tambah vendor "${name}" (${rp(total)})`, 'TAMBAH');
+        e.target.reset();
+        closeVendor();
+        saveState();
+        showToast('Tagihan vendor ditambahkan!');
       });
-      addLog(`Tambah vendor ${name}`);
-      e.target.reset();
-      closeVendor();
-      saveState();
-      showToast('Tagihan vendor ditambahkan!');
     });
 
     document.getElementById('vendorBillsGrid').addEventListener('click', (e) => {
@@ -1247,30 +1615,49 @@
         if (v) {
           const rem = Math.max(0, v.total - v.paid);
           if (rem > 0) {
-            v.paid = v.total;
-            state.transactions.push({
-              id: 'tx_' + Date.now(),
-              type: 'out',
-              title: `Pelunasan ${v.name}`,
-              amount: rem,
-              categoryId: v.categoryId,
-              wallet: 'Rekening Bersama',
-              date: new Date().toISOString().slice(0, 10),
-              by: state.activeUser,
-              status: 'Lunas'
+            askConfirm({
+              title: 'Konfirmasi Pelunasan Vendor',
+              message: `Bayar pelunasan "${v.name}" sebesar ${rp(rem)} dari Rekening Bersama?`,
+              okText: 'Ya, Lunasi',
+              okColor: '#CBE8B4',
+              icon: '✅'
+            }, () => {
+              v.paid = v.total;
+              state.transactions.push({
+                id: 'tx_' + Date.now(),
+                type: 'out',
+                title: `Pelunasan ${v.name}`,
+                amount: rem,
+                categoryId: v.categoryId,
+                wallet: 'Rekening Bersama',
+                date: new Date().toISOString().slice(0, 10),
+                by: state.activeUser,
+                status: 'Lunas'
+              });
+              addLog(`Lunasi "${v.name}" (${rp(rem)})`, 'LUNAS');
+              saveState();
+              showToast(`Pelunasan ${v.name} dicatat!`);
             });
-            addLog(`Lunasi ${v.name}`);
-            saveState();
-            showToast(`Pelunasan ${v.name} dicatat!`);
           }
         }
         return;
       }
       const delBtn = e.target.closest('[data-del-vendor]');
       if (delBtn) {
-        state.vendorBills = state.vendorBills.filter(x => x.id !== delBtn.dataset.delVendor);
-        saveState();
-        showToast('Tagihan vendor dihapus.');
+        const v = state.vendorBills.find(x => x.id === delBtn.dataset.delVendor);
+        if (!v) return;
+        askConfirm({
+          title: 'Konfirmasi Hapus Tagihan',
+          message: `Yakin hapus tagihan vendor "${v.name}" (${rp(v.total)})?`,
+          okText: 'Ya, Hapus',
+          okColor: '#FFC9D9',
+          icon: '🗑️'
+        }, () => {
+          state.vendorBills = state.vendorBills.filter(x => x.id !== v.id);
+          addLog(`Hapus vendor "${v.name}" (${rp(v.total)})`, 'HAPUS');
+          saveState();
+          showToast('Tagihan vendor dihapus.');
+        });
       }
     });
 
@@ -1357,32 +1744,153 @@
       document.getElementById('promptModal').classList.add('hidden');
     });
 
+    let editCatId = null;
+    document.getElementById('budgetCategoryGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-edit-cat]');
+      if (!btn) return;
+      const cat = state.categories.find(c => c.id === btn.dataset.editCat);
+      if (!cat) return;
+      editCatId = cat.id;
+      promptMode = 'edit_category';
+      document.getElementById('promptTitle').textContent = `Ubah Budget: ${cat.name}`;
+      const i1 = document.getElementById('promptInput1');
+      i1.type = 'number';
+      i1.value = cat.budget;
+      document.getElementById('promptInput2').classList.add('hidden');
+      document.getElementById('promptInput2').required = false;
+      document.getElementById('promptModal').classList.remove('hidden');
+    });
+
+    document.getElementById('btnEditLocation').addEventListener('click', () => {
+      promptMode = 'location';
+      document.getElementById('promptTitle').textContent = 'Atur Lokasi Akses (Kota / Perangkat)';
+      const i1 = document.getElementById('promptInput1');
+      i1.type = 'text';
+      i1.placeholder = 'contoh: Balikpapan / Yogyakarta';
+      i1.value = accessLocation;
+      document.getElementById('promptInput2').classList.add('hidden');
+      document.getElementById('promptInput2').required = false;
+      document.getElementById('promptModal').classList.remove('hidden');
+    });
+
     document.getElementById('promptForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (promptMode === 'location') {
+        const loc = document.getElementById('promptInput1').value.trim();
+        if (loc) {
+          accessLocation = loc;
+          try { localStorage.setItem(LOC_KEY, loc); } catch (_) {}
+          updateLiveClock();
+          showToast(`Lokasi akses diatur ke ${loc}`);
+        }
+        document.getElementById('promptModal').classList.add('hidden');
+        return;
+      }
+
       if (promptMode === 'target') {
         const val = Number(document.getElementById('promptInput1').value);
-        if (val > 0) {
-          state.targetGoal = val;
-          addLog(`Ubah target ke ${rp(val)}`);
+        if (val >= 0) {
+          askConfirm({
+            title: 'Konfirmasi Target Dana',
+            message: `Ubah target dana nikah menjadi ${rp(val)}?`,
+            okText: 'Ya, Ubah',
+            okColor: '#FFE98A',
+            icon: '🎯'
+          }, () => {
+            state.targetGoal = val;
+            addLog(`Ubah target dana ke ${rp(val)}`, 'EDIT');
+            document.getElementById('promptModal').classList.add('hidden');
+            saveState();
+            showToast('Target diperbarui!');
+          });
+        }
+      } else if (promptMode === 'edit_category') {
+        const val = Number(document.getElementById('promptInput1').value);
+        const cat = state.categories.find(c => c.id === editCatId);
+        if (cat && val >= 0) {
+          askConfirm({
+            title: 'Konfirmasi Budget Pos',
+            message: `Ubah batas budget "${cat.name}" menjadi ${rp(val)}?`,
+            okText: 'Ya, Ubah',
+            okColor: '#CBE8B4',
+            icon: '📊'
+          }, () => {
+            cat.budget = val;
+            addLog(`Ubah budget "${cat.name}" ke ${rp(val)}`, 'EDIT');
+            document.getElementById('promptModal').classList.add('hidden');
+            saveState();
+            showToast('Budget pos diperbarui!');
+          });
         }
       } else if (promptMode === 'category') {
         const name = document.getElementById('promptInput1').value.trim();
         const budget = Number(document.getElementById('promptInput2').value);
         const palette = ['#CBE8B4', '#FFE98A', '#FFC9D9', '#BCE3FF', '#DFD1FF', '#FFD8B8'];
-        if (name && budget > 0) {
-          state.categories.push({
-            id: 'cat_' + Date.now(),
-            name,
-            budget,
-            color: palette[state.categories.length % palette.length],
-            emoji: '✨'
+        if (name && budget >= 0) {
+          askConfirm({
+            title: 'Konfirmasi Pos Baru',
+            message: `Tambah pos "${name}" dengan batas budget ${rp(budget)}?`,
+            okText: 'Ya, Tambah',
+            okColor: '#CBE8B4',
+            icon: '✨'
+          }, () => {
+            state.categories.push({
+              id: 'cat_' + Date.now(),
+              name,
+              budget,
+              color: palette[state.categories.length % palette.length],
+              emoji: '✨'
+            });
+            addLog(`Tambah pos "${name}" (${rp(budget)})`, 'TAMBAH');
+            document.getElementById('promptModal').classList.add('hidden');
+            saveState();
+            showToast('Pos baru ditambahkan!');
           });
-          addLog(`Tambah pos ${name}`);
         }
       }
-      document.getElementById('promptModal').classList.add('hidden');
+    });
+
+    // Notification Modal handlers
+    document.getElementById('catReminderStrip').addEventListener('click', () => {
+      renderNotifications();
+      document.getElementById('notifModal').classList.remove('hidden');
+    });
+    document.getElementById('btnNotifModal').addEventListener('click', () => {
+      renderNotifications();
+      document.getElementById('notifModal').classList.remove('hidden');
+    });
+    document.getElementById('closeNotifModal').addEventListener('click', () => {
+      document.getElementById('notifModal').classList.add('hidden');
+    });
+    document.getElementById('btnMarkReadNotif').addEventListener('click', () => {
+      (state.notifications || []).forEach(n => { n.unread = false; });
       saveState();
-      showToast('Pengaturan disimpan!');
+      showToast('Semua notifikasi ditandai sudah dibaca.');
+    });
+    document.getElementById('btnClearNotif').addEventListener('click', () => {
+      askConfirm({
+        title: 'Konfirmasi Bersihkan Notifikasi',
+        message: 'Hapus semua riwayat notifikasi perubahan data?',
+        okText: 'Ya, Bersihkan',
+        okColor: '#FFC9D9',
+        icon: '🧹'
+      }, () => {
+        state.notifications = [];
+        saveState();
+        showToast('Notifikasi dibersihkan.');
+      });
+    });
+
+    // Confirm Modal handlers
+    document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+      pendingConfirmFn = null;
+      document.getElementById('confirmModal').classList.add('hidden');
+    });
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      const fn = pendingConfirmFn;
+      pendingConfirmFn = null;
+      if (typeof fn === 'function') fn();
     });
 
     renderAll();
